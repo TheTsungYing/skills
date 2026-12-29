@@ -7,21 +7,23 @@ TsungYing 日常開發使用的 agent skills，採用開放的 [Agent Skills](ht
 | Skill | 做什麼 | 觸發方式 | 需要的環境 |
 |---|---|---|---|
 | [dev-report](./skills/dev-report/SKILL.md) | 把一段開發內容整理成貼在聊天軟體的簡短回報，給主管、PM、客戶等非工程讀者。全程唯讀。 | 自動，或直接要求「整理進度回報」 | git |
-| [dual-review](./skills/dual-review/SKILL.md) | Codex 與 Claude 審查代理同時審查目前的改動，主模型逐條查證後裁決並修正。 | 只能手動：`/dual-review` | git、Claude Code；Codex 那一軌另需 Claude Code 的 Codex 外掛程式 |
+| [dual-review](./skills/dual-review/SKILL.md) | Codex 與 Claude 審查代理同時審查目前的改動，主模型逐條查證後裁決並修正。 | 只能手動，指令見下方 | git、bash（Windows 上為 Git Bash）、Claude Code；Codex 那一軌另需 Node.js、已登入的 Codex CLI 與 Claude Code 的 Codex 外掛程式 |
 
 ### 使用 dual-review 前請先知道
 
-- **改動內容會送給 Codex**，也就是另一家廠商的模型，範圍包含尚未加入 git 的新檔案。送出前會依檔名檢查 `.env`、金鑰與憑證類檔案，命中時會先詢問；這項檢查不看檔案內容。
+- **指令名稱依安裝方式而不同**。以 plugin 安裝時是 `/tsungying-skills:dual-review`；把資料夾直接放進 `~/.claude/skills/` 時是 `/dual-review`。下文以後者為例。
+- **Codex 會讀取你的 repository**。Codex 是另一家廠商的模型，會以唯讀方式在整個 repository 內執行：它拿到的是審查範圍內的改動（含尚未加入 git 的新檔案），但也可能自行讀取其他檔案，包含被 `.gitignore` 忽略的檔案。唯讀限制的是寫入，不保證它讀不到 repository 以外的檔案。
+- **送出前的檢查只看檔名**。啟動 Codex 前會執行 [secret-name-check.sh](./skills/dual-review/scripts/secret-name-check.sh)，依檔名找出整個工作區（含被忽略的檔案）裡的 `.env`、金鑰與憑證類檔案，命中時先詢問。寫在一般程式檔裡的金鑰、相依套件目錄與巢狀 repository 裡的檔案不會被攔到。Repository 內有不能外流的內容時，請加 `no-codex` 只跑 Claude 那一軌。
 - **預設會直接修改工作區的檔案**。只想看裁決結果時請加 `report`：`/dual-review report`。
 - 不會自行 commit 或 push。
 
 ## 測試狀態
 
-這些 skill 只在 Windows 上的 Claude Code 實際使用過。SKILL.md 遵循 Agent Skills 格式，其他相容的 agent 可以載入，但下列安裝指令中除了 Claude Code 以外皆未經實測；`dual-review` 依賴 Claude Code 的子代理與背景工作機制，目前不支援其他 agent。
+這些 skill 只在 Windows 上的 Claude Code 實際使用過，而且是以資料夾直接放進 `~/.claude/skills/` 的方式；下列各種安裝指令皆未經實測。`dual-review` 實際跑過的是分支模式加 `report` 的雙軌流程；單軌降級、修正後跑測試，以及檔名檢查命中後的各個選項，只經過審查與腳本層級的測試，尚未在實際使用中逐一走過。SKILL.md 遵循 Agent Skills 格式，其他相容的 agent 可以載入；`dual-review` 依賴 Claude Code 的子代理與背景工作機制，目前不支援其他 agent。
 
 ## 安裝
 
-Plugin 會自動更新；`npx skills` 會把可編輯的檔案複製到專案中，需手動更新。每個 agent 請擇一使用，兩種都安裝會讓每個 skill 出現兩次。
+以 plugin 安裝可以用指令更新；`npx skills` 會把可編輯的檔案複製到專案中，更新時需重新執行。每個 agent 請擇一使用，兩種都安裝會讓每個 skill 出現兩次。
 
 ### Claude Code
 
@@ -29,6 +31,13 @@ Plugin 會自動更新；`npx skills` 會把可編輯的檔案複製到專案中
 /plugin marketplace add TheTsungYing/skills
 /plugin install tsungying-skills@tsungying
 ```
+
+第三方 marketplace 預設不會自動更新。更新方式擇一：
+
+- 手動更新：在終端機執行 `claude plugin update tsungying-skills@tsungying`。
+- 開啟自動更新：執行 `/plugin`，到 Marketplaces 分頁選取 `tsungying`，開啟 auto-update。
+
+只有在 `plugin.json` 的 `version` 變動時，已安裝的使用者才會收到新版。
 
 ### Codex
 
@@ -74,6 +83,16 @@ npx skills add TheTsungYing/skills
 ```
 
 `skills/` 底下的每個資料夾都會被發佈，尚未完成或含內部資訊的 skill 請勿放入。
+
+## 測試
+
+Skill 內附的腳本有各自的測試，修改腳本後請執行：
+
+```bash
+bash skills/dual-review/scripts/secret-name-check.test.sh
+```
+
+需要 bash、git 與 GNU coreutils；Windows 上請在 Git Bash 執行。SKILL.md 本身沒有自動化測試。
 
 ## 新增 skill
 
