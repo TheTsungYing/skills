@@ -1,0 +1,16 @@
+{
+  "name": "tsungying-skills",
+  "version": "0.1.0",
+  "description": "TsungYing's agent skills for day-to-day software development.",
+  "author": {
+    "name": "TsungYing",
+    "url": "https://github.com/TheTsungYing"
+  },
+  "homepage": "https://github.com/TheTsungYing/skills",
+  "repository": "https://github.com/TheTsungYing/skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "agent-skills"
+  ]
+}

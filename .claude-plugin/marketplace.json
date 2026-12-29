@@ -1,0 +1,15 @@
+{
+  "name": "tsungying",
+  "owner": {
+    "name": "TsungYing",
+    "url": "https://github.com/TheTsungYing"
+  },
+  "description": "TsungYing's agent skills, installable as a plugin.",
+  "plugins": [
+    {
+      "name": "tsungying-skills",
+      "source": "./",
+      "description": "TsungYing's agent skills for day-to-day software development."
+    }
+  ]
+}

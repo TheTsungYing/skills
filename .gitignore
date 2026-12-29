@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Dependencies and build output from skill scripts
+node_modules/
+__pycache__/
+*.pyc
+
+# Local environment and secrets
+.env
+.env.*
+*.local.json
