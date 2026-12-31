@@ -2,6 +2,13 @@
 
 TsungYing 日常開發使用的 agent skills，採用開放的 [Agent Skills](https://agentskills.io) 格式。
 
+> **English summary.** Agent skills in the open [Agent Skills](https://agentskills.io) format. The skill instructions are written in Traditional Chinese; each skill replies in the language of the person using it.
+>
+> - `dev-report` turns a version, date range, or commit range into a short progress update for non-engineering readers. Read-only; needs git.
+> - `dual-review` runs Codex and Claude reviewers on the current git changes in parallel, verifies each finding, and applies the fixes. Manual invocation only; Claude Code only. It modifies files unless `report` is given, and it lets Codex read the repository.
+>
+> See [安裝](#安裝) for the install commands.
+
 ## 收錄的 skill
 
 | Skill | 做什麼 | 觸發方式 | 需要的環境 |
@@ -19,7 +26,7 @@ TsungYing 日常開發使用的 agent skills，採用開放的 [Agent Skills](ht
 
 ## 測試狀態
 
-這些 skill 只在 Windows 上的 Claude Code 實際使用過，而且是以資料夾直接放進 `~/.claude/skills/` 的方式；下列各種安裝指令皆未經實測。`dual-review` 實際跑過的是分支模式加 `report` 的雙軌流程；單軌降級、修正後跑測試，以及檔名檢查命中後的各個選項，只經過審查與腳本層級的測試，尚未在實際使用中逐一走過。SKILL.md 遵循 Agent Skills 格式，其他相容的 agent 可以載入；`dual-review` 依賴 Claude Code 的子代理與背景工作機制，目前不支援其他 agent。
+這些 skill 只在 Windows 上的 Claude Code 實際使用過，而且是以資料夾直接放進 `~/.claude/skills/` 的方式；下列各種安裝指令皆未經實測。`dual-review` 實際跑過的是分支模式加 `report` 的雙軌流程，以及工作區模式的完整雙軌流程（含裁決後修正與跑測試）；單軌降級，以及檔名檢查命中後的各個選項，只經過審查與腳本層級的測試，尚未在實際使用中逐一走過。SKILL.md 遵循 Agent Skills 格式，其他相容的 agent 可以載入；`dual-review` 依賴 Claude Code 的子代理與背景工作機制，目前不支援其他 agent。
 
 ## 安裝
 
@@ -72,6 +79,9 @@ npx skills add TheTsungYing/skills
 ├── .claude-plugin/
 │   ├── plugin.json         # Plugin 資訊與版本
 │   └── marketplace.json    # 讓本專案可直接作為 marketplace 安裝
+├── .github/
+│   └── workflows/
+│       └── test.yml        # 在 Linux、macOS、Windows 執行腳本測試，並以 shellcheck 檢查腳本
 ├── skills/
 │   └── <skill-name>/
 │       ├── SKILL.md        # 必要
@@ -93,6 +103,8 @@ bash skills/dual-review/scripts/secret-name-check.test.sh
 ```
 
 需要 bash、git 與 GNU coreutils；Windows 上請在 Git Bash 執行。SKILL.md 本身沒有自動化測試。
+
+推送到 `main` 或開啟 pull request 時，GitHub Actions 會在 Linux、macOS、Windows 執行同一份測試，並以 shellcheck 檢查 `skills/*/scripts/` 底下的腳本。
 
 ## 新增 skill
 
