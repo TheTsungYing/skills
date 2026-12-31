@@ -102,7 +102,7 @@ Skill 內附的腳本有各自的測試，修改腳本後請執行：
 bash skills/dual-review/scripts/secret-name-check.test.sh
 ```
 
-需要 bash、git 與 GNU coreutils；Windows 上請在 Git Bash 執行。SKILL.md 本身沒有自動化測試。
+需要 bash、git、awk 與 `realpath`；Windows 上請在 Git Bash 執行。SKILL.md 本身沒有自動化測試。
 
 推送到 `main` 或開啟 pull request 時，GitHub Actions 會在 Linux、macOS、Windows 執行同一份測試，並以 shellcheck 檢查 `skills/*/scripts/` 底下的腳本。
 

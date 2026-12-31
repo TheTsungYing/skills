@@ -3,7 +3,8 @@
 # system temporary directory and compares the script's output with expectations.
 #
 # Usage:  bash secret-name-check.test.sh
-# Needs:  bash, git, GNU coreutils. On Windows run it from Git Bash.
+# Needs:  bash, git, and the tools secret-name-check.sh needs. On Windows run it
+#         from Git Bash.
 # Exit:   0 when every assertion passes, 1 otherwise.
 
 set -u

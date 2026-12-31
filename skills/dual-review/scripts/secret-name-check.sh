@@ -3,7 +3,8 @@
 # paths that resolve outside the repository (symbolic links, Windows junctions).
 #
 # Usage:   secret-name-check.sh <repository-root>
-# Needs:   bash, git, awk, grep, sort, tr, realpath (GNU coreutils; Git Bash on Windows).
+# Needs:   bash, git, awk, grep, sort, tr, realpath. Tested on Linux, macOS, and
+#          Git Bash on Windows.
 # Output:  one line per hit:  HIT<TAB><reason><TAB><path>
 #          last line:         CHECKED=<files examined> HITS=<hits> SHOWN=<hits printed>
 #          on failure:        ERROR=<message>, exit status 2
