@@ -82,7 +82,7 @@ bash '<本 skill 資料夾>/scripts/secret-name-check.sh' '<root>'
 - `*.pem`、`*.key`、`*.p12`、`*.pfx`、`*.jks`、`*.keystore`、`*.kdbx`、`*.tfvars`、`*.tfstate`
 - `id_rsa*`、`id_ed25519*`、`id_ecdsa*`、`id_dsa*`、`.npmrc`、`.netrc`、`.pypirc`、`service-account*.json`
 - 設定或資料類的檔案（`json`、`yaml`、`yml`、`toml`、`ini`、`cfg`、`conf`、`properties`、`xml`、`txt` 或沒有副檔名），主檔名用 `.`、`-`、`_` 切開後，第一段或最後一段剛好是 `secret(s)`、`credential(s)`、`token(s)`、`password(s)`。`tokenizer.py`、`password_reset.html` 不算。
-- untracked 的 symbolic link，以及實際位置在 repository 之外的 untracked 目錄（例如 Windows 的 junction）。外掛程式會讀取連結指向的內容。
+- untracked 的 symbolic link，以及實際位置在 repository 之外的 untracked 目錄（例如 Windows 的 junction）。外掛程式會讀取連結指向的內容。腳本無法解析某個 untracked 目錄的實際位置時，也會把它列為命中。
 
 讀輸出的方式：
 
