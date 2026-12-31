@@ -26,7 +26,7 @@ TsungYing 日常開發使用的 agent skills，採用開放的 [Agent Skills](ht
 
 ## 測試狀態
 
-這些 skill 只在 Windows 上的 Claude Code 實際使用過，而且是以資料夾直接放進 `~/.claude/skills/` 的方式；下列各種安裝指令皆未經實測。`dual-review` 實際跑過的是分支模式加 `report` 的雙軌流程，以及工作區模式的完整雙軌流程（含裁決後修正與跑測試）；單軌降級，以及檔名檢查命中後的各個選項，只經過審查與腳本層級的測試，尚未在實際使用中逐一走過。SKILL.md 遵循 Agent Skills 格式，其他相容的 agent 可以載入；`dual-review` 依賴 Claude Code 的子代理與背景工作機制，目前不支援其他 agent。
+這些 skill 只在 Windows 上的 Claude Code 實際使用過，而且是以資料夾直接放進 `~/.claude/skills/` 的方式；下列安裝指令中，Claude Code 的 plugin 安裝已確認可以從 GitHub 安裝成功，但尚未以該方式實際執行過 skill；其餘 agent 的安裝指令皆未經實測。`dual-review` 實際跑過的是分支模式加 `report` 的雙軌流程，以及工作區模式的完整雙軌流程（含裁決後修正與跑測試）；單軌降級，以及檔名檢查命中後的各個選項，只經過審查與腳本層級的測試，尚未在實際使用中逐一走過。SKILL.md 遵循 Agent Skills 格式，其他相容的 agent 可以載入；`dual-review` 依賴 Claude Code 的子代理與背景工作機制，目前不支援其他 agent。
 
 ## 安裝
 
